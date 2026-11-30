@@ -160,9 +160,7 @@ button {
   border-top: 1px solid var(--line);
 }
 
-/* The page's one grid: something on the left, the reading on the right.
-   The logo and its paragraph, the photograph and its text, the form's
-   heading and the form all sit on the same two columns. */
+/* Two columns: the reading on the left, the photograph on the right */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -172,11 +170,6 @@ button {
 
 .split--center {
   align-items: center;
-}
-
-.split__head--sticky {
-  position: sticky;
-  top: 32px;
 }
 
 .split__cta {
@@ -342,16 +335,6 @@ button {
   font-size: 15px;
 }
 
-/* for the blue slab, where the primary would vanish */
-.btn--dark {
-  background: var(--black);
-  color: var(--white);
-}
-
-.btn--dark:hover {
-  background: #2a2a2a;
-}
-
 /* ---------- Top bar ----------
    The logo is the word "joox.vc" set in Boldonse. On the home page the one
    action a founder came for sits beside it. */
@@ -404,6 +387,25 @@ button {
   font-weight: 500;
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+/* said once, small: a fact about the company, not a headline */
+.hero__note {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hero__note a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.hero__note a:hover {
+  color: var(--blue);
 }
 
 .hero__row .split__cta {
@@ -470,47 +472,32 @@ button {
   mask: url("/assets/img/sergey-mask.png") center / 100% 100% no-repeat;
 }
 
-/* ---------- The Zubr Capital slab ----------
-   The one white slab on the page. Zubr Capital's logo is orange and dark
-   grey, drawn for a white ground, so the whole block is that ground. */
+/* ---------- For founders ----------
+   The one white slab on the page: the call to send a pitch. It is the
+   heading of the form under it, so the two are set close and read as one
+   block. */
+
+.pitch {
+  display: grid;
+  gap: clamp(12px, 1.4vw, 20px);
+}
 
 .band {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19em);
+  align-items: end;
+  gap: 12px 56px;
   border-radius: var(--radius-lg);
-  padding: clamp(28px, 5vw, 80px);
+  padding: clamp(28px, 4.4vw, 68px);
   background: var(--white);
   color: var(--black);
 }
 
-.band__copy {
-  flex: 1 1 16em;
-}
-
-.band__title {
-  max-width: 13em;
-}
-
-.band__copy .btn {
-  margin-top: clamp(20px, 2.4vw, 32px);
-}
-
-.band__logo {
-  flex: none;
-  display: grid;
-  place-items: center;
-  padding-inline: clamp(0px, 3vw, 48px);
-}
-
-.band__logo img {
-  width: clamp(170px, 20vw, 280px);
-}
-
-.band :focus-visible {
-  outline-color: var(--black);
+.band__lead {
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 /* ---------- Pitch form ---------- */
@@ -524,7 +511,20 @@ button {
 
 .contact-form form {
   display: grid;
-  gap: 20px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.contact-form form > * {
+  grid-column: 1 / -1;
+}
+
+.contact-form form > .field--third {
+  grid-column: span 2;
+}
+
+.contact-form form > .field--half {
+  grid-column: span 3;
 }
 
 .contact-form label {
@@ -725,10 +725,6 @@ button {
     gap: 28px;
   }
 
-  .split__head--sticky {
-    position: static;
-  }
-
   /* two short facts side by side, the two long ones each on a line of their own */
   .specs {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
@@ -736,6 +732,15 @@ button {
   }
 
   .specs > div:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-form form > .field--third,
+  .contact-form form > .field--half {
     grid-column: 1 / -1;
   }
 
@@ -759,15 +764,6 @@ button {
 
   .hero__row .split__cta {
     width: 100%;
-  }
-
-  .band .btn {
-    width: 100%;
-  }
-
-  .band__logo {
-    width: 100%;
-    padding-block: 8px;
   }
 
   .contact-form button[type="submit"] {

@@ -52,16 +52,18 @@ and `sitemap.xml` to match.
 - The decoration is the blue slab with black type on it (`.chip`,
   `.btn--primary`, the slab behind the portrait). Black on the blue is 8.8:1.
   No floral shapes, no illustrations, no icons.
-- The Zubr Capital block (`.band`) is the one **white** slab: the person asked
-  for the whole block to be white (2026-11-30), so the logo sits on it
-  directly.
-- Two images only, both asked for by the person: Sergey's cut-out portrait in
-  "Meet Sergey Osipov" (`assets/img/sergey.jpg` + `sergey-mask.png`, copied
-  from the Naturally Artificial home page — a JPEG plus a PNG alpha mask
-  applied with CSS `mask`) and Zubr Capital's logo
-  (`assets/img/zubr-capital.svg`, from zubrcapital.com/images/logo.svg). The
-  Zubr logo is drawn for a white ground — never put it straight on blue or
-  black, where its grey lettering disappears.
+- The one **white** slab (`.band`) is the call to founders, "Founders, send us
+  your pitch". It is the heading of the pitch form and sits directly on top of
+  it; the form has no second heading of its own. The slab used to carry Zubr
+  Capital (a title, a button and the logo); on 2026-11-30 the person asked
+  not to accent Zubr and to address founders there instead.
+- Zubr Capital is mentioned once, small: the muted line "Limited partner in
+  Zubr Capital" under the hero sentence, with a text link. No block, no logo,
+  no button — do not make it bigger unasked.
+- One image only: Sergey's cut-out portrait in "Meet Sergey Osipov"
+  (`assets/img/sergey.jpg` + `sergey-mask.png`, copied from the Naturally
+  Artificial home page — a JPEG plus a PNG alpha mask applied with CSS
+  `mask`).
 - Type: **Boldonse** for the wordmark and titles, **Inter** for reading, both
   self-hosted in `assets/fonts/`. The logo is the word **`joox.vc`, all
   lowercase**, set in Boldonse — there is no logo image. In running text the
@@ -71,15 +73,17 @@ and `sitemap.xml` to match.
 - The first screen (chosen by the person from three mock-ups, 2026-11-30): a
   slim top bar with the logo and a small "Pitch your startup" button; one very
   large claim, "Founder turned investor", as the `h1`; under it one sentence on
-  who leads the company and the two buttons; then the facts as a line of
+  who leads the company (with the small Zubr line) and the two buttons; then
+  the facts as a line of
   specifications (`.specs`: Since, Stage, Sectors, Founder). Earlier versions —
   a giant logo, a small logo with a paragraph beside it, tilted sector slabs —
   were all tried and dropped; do not bring them back unasked.
 - In "Meet Sergey Osipov" the text is on the left and the photograph on the
   right, against the page edge. On phones the photograph comes first.
-- Block order: top bar · hero · Meet Sergey Osipov · Zubr Capital band ·
-  pitch form · footer. The blocks under the hero sit on one two-column grid,
-  `.split`.
+- Block order: top bar · hero · Meet Sergey Osipov · the white call to
+  founders with the pitch form under it (`#pitch`) · footer.
+- The "Meet Sergey Osipov" paragraph was dictated by the person (2026-11-30)
+  and repeats the `h1` on purpose of theirs — do not reword it unasked.
 - The copy is in English, and paragraphs end without a full stop.
 - No third-party fonts, trackers, analytics or cookies — so there is no cookie
   banner, and the privacy page says so. Adding any of them means rewriting
@@ -90,7 +94,9 @@ and `sitemap.xml` to match.
 ## The pitch form
 
 A Netlify form named `pitch` (`data-netlify`, hidden `form-name`, honeypot
-`bot-field`), sent as multipart by `js/main.js`. The PDF is capped at 7 MB
+`bot-field`), sent as multipart by `js/main.js`. On wide screens the fields
+sit on a six-column grid (name, email, company in a row; message; link and
+PDF in a row); on phones they stack in that same order. The PDF is capped at 7 MB
 because Netlify caps the whole request at 8. Who receives the submissions is
 a Netlify dashboard setting (Forms → notifications), not code. No email
 address is published anywhere on the site; contact is through the form only.
@@ -99,7 +105,9 @@ address is published anywhere on the site; contact is through the form only.
 
 Only these are known about the company; do not add numbers, fund sizes or
 portfolio names: an investment company, working since 2014; Sergey Osipov is
-Founder & CEO, a founder turned investor with 30 years in his own startups;
+its founder and leads it — **do not call him CEO**: he is not officially
+appointed yet (2026-11-30), so the title was taken off the page and out of the
+JSON-LD; a founder turned investor with 30 years in his own startups;
 mostly later-stage; AI automation, AI roll-ups, MarTech, PropTech, AutoTech;
 a limited partner in Zubr Capital; legal entity Joox LTD (British Virgin
 Islands).
