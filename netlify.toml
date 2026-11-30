@@ -3,6 +3,14 @@
   command = ""
   publish = "."
 
+# The site's home is its own domain. The Netlify address keeps working, but
+# only as a pointer to it, so search engines see one copy of every page.
+[[redirects]]
+  from = "https://joox.netlify.app/*"
+  to = "https://joox.vc/:splat"
+  status = 301
+  force = true
+
 # One address per page: the clean one. Netlify answers /privacy from
 # privacy.html on its own; these send the .html spellings there.
 [[redirects]]
@@ -32,15 +40,6 @@
   to = "/404.html"
   status = 404
   force = true
-
-# Once the Netlify site exists, point its own address at the domain so search
-# engines see one copy of every page (replace SITE-NAME):
-#
-# [[redirects]]
-#   from = "https://SITE-NAME.netlify.app/*"
-#   to = "https://joox.vc/:splat"
-#   status = 301
-#   force = true
 
 [[headers]]
   for = "/*"
