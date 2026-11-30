@@ -683,6 +683,62 @@ button {
   color: var(--blue);
 }
 
+/* ---------- Cookie consent ----------
+   A bar across the bottom until the visitor answers. Built by js/main.js, so
+   without JavaScript there is no bar and no analytics either. The same bar as
+   on Naturally Artificial. */
+
+.consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: 20px 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(25, 25, 25, 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.consent__text {
+  flex: 1 1 320px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.consent__text a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent__actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* the "change my cookie choice" button in the privacy page's text */
+.legal-inline-btn {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.legal-inline-btn:hover {
+  color: var(--white);
+}
+
 /* ---------- Motion ----------
    Content is only held back when the script that will release it is known to
    be running — the .js class is set inline in the head — so nothing can stay
@@ -768,5 +824,13 @@ button {
 
   .contact-form button[type="submit"] {
     justify-self: stretch;
+  }
+
+  .consent__actions {
+    width: 100%;
+  }
+
+  .consent__actions .btn {
+    flex: 1;
   }
 }

@@ -1,7 +1,108 @@
 // ---------------------------------------------------------------------------
-// Joox.vc — the page's only script. No analytics, no cookies, no third-party
-// requests: it eases the sections in and sends the pitch form.
+// Joox.vc — the site's only script, on every page. It asks about analytics
+// cookies, eases the sections in and sends the pitch form.
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Cookie consent. Analytics loads only after the visitor accepts — nothing is
+// requested from Google before that, and declining leaves the site with no
+// cookies at all. The choice itself lives in localStorage rather than a cookie,
+// so storing it doesn't require the very consent it records.
+// (The same mechanism as on naturallyartificial.com.)
+// ---------------------------------------------------------------------------
+
+// The Google tag issued for joox.vc. It carries the Google Analytics counter
+// (G-22TX2YL723), which is configured in Google's interface, not here. While
+// this is empty the banner still works and nothing is ever loaded.
+const ANALYTICS_ID = "GTM-5PR2ZHL6";
+
+const CONSENT_KEY = "joox-cookie-consent";
+
+const readConsent = () => {
+  try {
+    return localStorage.getItem(CONSENT_KEY);
+  } catch {
+    return null; // private mode, or storage blocked
+  }
+};
+
+const saveConsent = (value) => {
+  try {
+    localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    /* nothing we can do — the visitor simply gets asked again */
+  }
+};
+
+function loadAnalytics() {
+  if (!ANALYTICS_ID || window.__analyticsLoaded) return;
+  window.__analyticsLoaded = true;
+
+  // Google's own snippet for this tag, minus the <script> wrappers.
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  // The banner asks about counting visits and nothing else, so that is all
+  // the tag is told it may do: the advertising signals stay off whatever is
+  // switched on later in the Analytics settings.
+  gtag("consent", "default", {
+    analytics_storage: "granted",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  gtag("js", new Date());
+
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = `https://www.googletagmanager.com/gtm.js?id=${ANALYTICS_ID}`;
+  document.head.appendChild(tag);
+}
+
+function showConsentBanner() {
+  if (document.querySelector(".consent")) return;
+
+  const bar = document.createElement("div");
+  bar.className = "consent";
+  bar.setAttribute("role", "dialog");
+  bar.setAttribute("aria-label", "Cookies");
+  bar.innerHTML = `
+    <p class="consent__text">We'd like to count visits to this site. That is all the analytics cookies are used for here — nothing personal, nothing sold. <a href="/privacy">How we handle data</a></p>
+    <div class="consent__actions">
+      <button class="btn btn--ghost btn--sm" type="button" data-consent="denied">Decline</button>
+      <button class="btn btn--primary btn--sm" type="button" data-consent="granted">Accept</button>
+    </div>`;
+
+  bar.querySelectorAll("[data-consent]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const choice = btn.dataset.consent;
+      saveConsent(choice);
+      bar.remove();
+      if (choice === "granted") loadAnalytics();
+    });
+  });
+
+  document.body.appendChild(bar);
+}
+
+const consent = readConsent();
+if (consent === "granted") {
+  loadAnalytics();
+} else if (consent !== "denied") {
+  showConsentBanner();
+}
+
+// lets the privacy page offer a way to change the answer
+const consentReset = document.getElementById("consent-reset");
+if (consentReset) {
+  consentReset.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(CONSENT_KEY);
+    } catch { /* ignore */ }
+    showConsentBanner();
+  });
+}
 
 // Sections ease in as they are scrolled to. If the browser cannot observe
 // that, everything is simply shown — the content matters more than the effect.

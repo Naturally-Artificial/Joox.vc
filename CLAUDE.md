@@ -101,9 +101,10 @@ and `sitemap.xml` to match.
 - The "Meet Sergey Osipov" paragraph was dictated by the person (2026-11-30)
   and repeats the `h1` on purpose of theirs — do not reword it unasked.
 - The copy is in English, and paragraphs end without a full stop.
-- No third-party fonts, trackers, analytics or cookies — so there is no cookie
-  banner, and the privacy page says so. Adding any of them means rewriting
-  that page.
+- The only thing loaded from a third party is Google's tag, and only after the
+  visitor presses Accept on the cookie bar (see "Analytics and cookie
+  consent"). No third-party fonts, embeds or other trackers. The privacy page
+  describes exactly this; adding anything else means rewriting that page.
 - Bump `?v=` on `css/site.css` and `js/main.js` in the pages when either file
   changes.
 
@@ -128,6 +129,33 @@ and `sitemap.xml` to match.
   — ask the person before the first ping.
 - Google Search Console and Bing Webmaster Tools are the person's accounts;
   they verify the domain and submit `sitemap.xml` themselves.
+
+## Analytics and cookie consent
+
+- The person sent Google's snippet for the tag `GTM-5PR2ZHL6` on 2026-11-30;
+  it carries the Google Analytics counter `G-22TX2YL723`. The Analytics
+  account is theirs — never sign in to it. Naturally Artificial has a tag and
+  a counter of its own; the two are not shared.
+- `js/main.js` (loaded on all three pages) shows a bar with Decline / Accept
+  the first time. Nothing is requested from Google and no cookie is set until
+  Accept; the answer is kept in `localStorage` under `joox-cookie-consent`.
+  The privacy page has a "Change my cookie choice" button
+  (`#consent-reset`). The mechanism and the bar's look are Naturally
+  Artificial's.
+- The loader is Google's own snippet (`gtag('js', …)` plus
+  `gtm.js?id=GTM-…`) with one addition: a consent default that grants
+  `analytics_storage` and denies the three advertising signals, because the
+  bar asks about counting visits only. If the person ever wants advertising
+  features, that line, the bar's text and the privacy page change together.
+- What the counter records, checked on 2026-11-30: page views, scrolls,
+  outbound clicks and the fact that the form was started or sent (form name
+  and field names — never what was typed). The privacy page says so; keep it
+  true if the tag's settings change.
+- To change the tag, edit `ANALYTICS_ID` in `js/main.js` and raise `?v=` on
+  the script in all three pages. Emptying it switches analytics off but keeps
+  the bar — then take the bar and the privacy section out too.
+- Previews on localhost share cookies between ports, so `_ga…` cookies seen
+  there may belong to the Naturally Artificial preview.
 
 ## The pitch form
 
