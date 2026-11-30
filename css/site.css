@@ -395,18 +395,18 @@ button {
 .hero__tags li {
   /* Boldonse sits high in its line box; the uneven padding centres it */
   padding: 0.23em 0.5em 0.15em;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--blue);
   color: var(--black);
   font-family: var(--font-display);
-  font-size: clamp(19px, 2.4vw, 35px);
+  font-size: clamp(13px, 1.45vw, 21px);
   letter-spacing: -0.02em;
   line-height: 1.5;
   white-space: nowrap;
 }
 
 .hero__tags li + li {
-  margin-top: -4px;
+  margin-top: -3px;
 }
 
 .hero__tags li:nth-child(1) { transform: rotate(-2.5deg); }
