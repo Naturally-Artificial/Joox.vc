@@ -98,7 +98,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, p, ul, ol, figure {
+h1, h2, h3, p, ul, ol, dl, dd, figure {
   margin: 0;
 }
 
@@ -336,6 +336,12 @@ button {
   color: var(--blue);
 }
 
+.btn--sm {
+  min-height: 42px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
 /* for the blue slab, where the primary would vanish */
 .btn--dark {
   background: var(--black);
@@ -346,82 +352,91 @@ button {
   background: #2a2a2a;
 }
 
+/* ---------- Top bar ----------
+   The logo is the word "joox.vc" set in Boldonse. On the home page the one
+   action a founder came for sits beside it. */
+
+.topbar {
+  padding-block: clamp(18px, 2vw, 28px);
+}
+
+.topbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.3vw, 34px);
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
 /* ---------- First screen ----------
-   No header and no menu: the wordmark is the logo, and what the company is
-   stands beside it. */
+   One claim carries the screen. Under it, who stands behind the claim and
+   what to do next; then the facts, set out as a line of specifications
+   rather than a paragraph. */
 
 .hero {
-  padding-top: clamp(48px, 8vw, 128px);
-  padding-bottom: clamp(56px, 8vw, 128px);
+  padding-top: clamp(28px, 5.5vw, 84px);
+  padding-bottom: clamp(48px, 6vw, 96px);
 }
 
 .hero__title {
-  font-size: clamp(52px, 6.6vw, 96px);
-  line-height: 1.3;
-  white-space: nowrap;
-  /* the hook of Boldonse's "j" reaches left of its box; bring it back to
-     the column edge */
-  margin-left: 0.07em;
-}
-
-/* The logo has the first line to itself; the paragraph keeps the right-hand
-   column but starts on the line below it. */
-.hero .split {
-  row-gap: clamp(8px, 1.6vw, 24px);
-}
-
-.hero__copy {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-/* The five sectors as a loose stack of slabs under the logo. They are a
-   picture, not controls, and must not read as buttons: square-cornered,
-   tilted and overlapping, where every real button on the page is a level
-   pill standing apart. Hidden from assistive technology — the paragraph
-   beside them says the same thing in words. */
-.hero__tags {
-  grid-column: 1;
-  grid-row: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-top: clamp(12px, 1.4vw, 20px);
-  cursor: default;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.hero__tags li {
-  /* Boldonse sits high in its line box; the uneven padding centres it */
-  padding: 0.23em 0.5em 0.15em;
-  border-radius: 4px;
-  background: var(--blue);
-  color: var(--black);
-  font-family: var(--font-display);
-  font-size: clamp(13px, 1.45vw, 21px);
-  letter-spacing: -0.02em;
+  font-size: clamp(38px, 8.6vw, 126px);
   line-height: 1.5;
-  white-space: nowrap;
 }
 
-.hero__tags li + li {
-  margin-top: -3px;
+.hero__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  margin-top: clamp(6px, 1vw, 14px);
 }
-
-.hero__tags li:nth-child(1) { transform: rotate(-2.5deg); }
-.hero__tags li:nth-child(2) { transform: translateX(4em) rotate(1.5deg); background: var(--white); }
-.hero__tags li:nth-child(3) { transform: translateX(1em) rotate(-1deg); }
-.hero__tags li:nth-child(4) { transform: translateX(5.6em) rotate(2.5deg); background: var(--white); }
-.hero__tags li:nth-child(5) { transform: translateX(2.2em) rotate(-2deg); }
 
 .hero__lead {
-  max-width: 30em;
-  font-size: clamp(19px, 1.9vw, 28px);
+  max-width: 37em;
+  font-size: clamp(18px, 1.6vw, 23px);
   font-weight: 500;
-  line-height: 1.42;
-  letter-spacing: -0.01em;
+  line-height: 1.5;
   text-wrap: pretty;
+}
+
+.hero__row .split__cta {
+  margin-top: 0;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr 2.5fr 1.7fr;
+  gap: 0 clamp(20px, 3vw, 48px);
+  margin-top: clamp(36px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+}
+
+.specs > div {
+  padding-top: clamp(16px, 1.8vw, 24px);
+}
+
+.specs dt {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.specs dd {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.55vw, 22px);
+  letter-spacing: -0.02em;
+  line-height: 1.56;
+  text-wrap: balance;
 }
 
 /* ---------- Meet Sergey ----------
@@ -628,17 +643,6 @@ button {
 
 /* ---------- Privacy and 404 ---------- */
 
-.topbar {
-  padding-block: clamp(20px, 2.4vw, 32px);
-}
-
-.wordmark {
-  font-family: var(--font-display);
-  font-size: 22px;
-  letter-spacing: -0.035em;
-  line-height: 1.3;
-}
-
 .page-head {
   padding-top: clamp(32px, 5vw, 80px);
   padding-bottom: clamp(40px, 5vw, 72px);
@@ -725,21 +729,14 @@ button {
     position: static;
   }
 
-  .hero .split {
-    row-gap: 20px;
+  /* two short facts side by side, the two long ones each on a line of their own */
+  .specs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    row-gap: 4px;
   }
 
-  .hero__copy {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  /* stacked: logo, paragraph, buttons, and the slabs close the block */
-  .hero__tags {
-    grid-column: auto;
-    grid-row: auto;
-    order: 3;
-    padding-top: 16px;
+  .specs > div:nth-child(n + 3) {
+    grid-column: 1 / -1;
   }
 
   /* stacked, the face comes first and the text follows it */
@@ -758,6 +755,10 @@ button {
   .split__cta .btn {
     flex: 1 1 calc(50% - 6px);
     padding-inline: 14px;
+  }
+
+  .hero__row .split__cta {
+    width: 100%;
   }
 
   .band .btn {

@@ -68,18 +68,18 @@ and `sitemap.xml` to match.
   company is still written "Joox.vc" / "Joox VC".
 - Boldonse is tall (capitals 1.2em, descenders 0.3em): multi-line titles need
   `line-height` of at least 1.5, or the "p" of one line lands on the next.
-- The hero is the small logo top-left and the company paragraph in the
-  right-hand column, starting one line below the logo; there is no "by Sergey
-  Osipov" line under the logo.
-- Under the logo the five sectors stand as a loose stack of blue and white
-  slabs (`.hero__tags`). They are a picture, not controls: the person asked
-  that they must not look like clickable buttons, so they are square-cornered,
-  tilted and overlapping — never level pills. They are `aria-hidden`; the
-  paragraph carries the same words.
+- The first screen (chosen by the person from three mock-ups, 2026-11-30): a
+  slim top bar with the logo and a small "Pitch your startup" button; one very
+  large claim, "Founder turned investor", as the `h1`; under it one sentence on
+  who leads the company and the two buttons; then the facts as a line of
+  specifications (`.specs`: Since, Stage, Sectors, Founder). Earlier versions —
+  a giant logo, a small logo with a paragraph beside it, tilted sector slabs —
+  were all tried and dropped; do not bring them back unasked.
 - In "Meet Sergey Osipov" the text is on the left and the photograph on the
   right, against the page edge. On phones the photograph comes first.
-- Block order: hero · Meet Sergey Osipov · Zubr Capital band · pitch form ·
-  footer. All of them sit on the one two-column grid, `.split`.
+- Block order: top bar · hero · Meet Sergey Osipov · Zubr Capital band ·
+  pitch form · footer. The blocks under the hero sit on one two-column grid,
+  `.split`.
 - The copy is in English, and paragraphs end without a full stop.
 - No third-party fonts, trackers, analytics or cookies — so there is no cookie
   banner, and the privacy page says so. Adding any of them means rewriting
