@@ -10,13 +10,21 @@ from here.
 
 ## Publishing
 
-Planned the same way as Naturally Artificial: a GitHub repository, published
-by Netlify exactly as committed (no build step; `netlify.toml` is ready).
-**Do not create the repository, push or deploy without the person's direct
-say-so**, and do not sign in to their accounts — they do that themselves.
+The site is published by Netlify (project `joox`, https://joox.netlify.app)
+from the GitHub repository `Naturally-Artificial/Joox.vc`, exactly as
+committed: there is no build step, and **a push to `main` is a deploy**, live
+in under a minute. So preview locally first and ask the person before pushing
+anything that changes what visitors see.
 
-Before touching DNS for joox.vc, ask whether the domain already carries mail
-or an old site. Never change MX records.
+The remote is `git@github-joox:Naturally-Artificial/Joox.vc.git`;
+`github-joox` is an SSH host alias for a deploy key that belongs to this
+repository only. Commits are authored as `Joox.vc <noreply@joox.vc>` — the
+repository is public, so no personal address goes into it.
+
+The domain is joox.vc (DNS at the registrar: `A @ 75.2.60.5`,
+`CNAME www -> joox.netlify.app`). Before touching DNS, ask whether the domain
+carries mail. Never change MX records. Do not sign in to the person's
+accounts — they do that themselves.
 
 ## Previewing
 
