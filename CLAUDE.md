@@ -99,6 +99,28 @@ and `sitemap.xml` to match.
 - Bump `?v=` on `css/site.css` and `js/main.js` in the pages when either file
   changes.
 
+## Search engines and AI assistants
+
+- Every fact about the company is said in plain HTML text on the home page,
+  so a crawler needs no JavaScript to read it. The same facts are repeated in
+  three more places that must be kept in step when one changes: the JSON-LD
+  in `index.html` (Organization, Person, WebSite, WebPage, tied by `@id`),
+  the meta description (kept under 160 characters) and `llms.txt`.
+- `llms.txt` is the site in a few lines of Markdown for language models
+  (llmstxt.org layout). Only the facts listed under "Facts" below go in it.
+- `robots.txt` allows everyone and names the AI crawlers (GPTBot, ClaudeBot,
+  PerplexityBot, Google-Extended and the rest) in a group of their own, so
+  the permission is explicit.
+- Sergey's `sameAs` in the JSON-LD — his page on Naturally Artificial and his
+  LinkedIn — is copied from the Naturally Artificial site's own markup.
+- When the home page changes, set `dateModified` in its JSON-LD and
+  `lastmod` in `sitemap.xml` to that day.
+- `b93761e7b96ede3dfeb9ccab15af64a0.txt` in the root is the IndexNow key (Bing, Yandex). To tell them
+  a page changed: `curl "https://api.indexnow.org/indexnow?url=https://joox.vc/&key=b93761e7b96ede3dfeb9ccab15af64a0"`
+  — ask the person before the first ping.
+- Google Search Console and Bing Webmaster Tools are the person's accounts;
+  they verify the domain and submit `sitemap.xml` themselves.
+
 ## The pitch form
 
 A Netlify form named `pitch` (`data-netlify`, hidden `form-name`, honeypot

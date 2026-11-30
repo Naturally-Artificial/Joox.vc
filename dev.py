@@ -21,7 +21,7 @@ SITE_URL = "https://joox.vc"
 
 PORT = 8126
 ROOT = os.path.dirname(os.path.abspath(__file__))
-URL_FILES = ["index.html", "privacy.html", "robots.txt", "sitemap.xml"]
+URL_FILES = ["index.html", "privacy.html", "robots.txt", "sitemap.xml", "llms.txt"]
 
 
 def apply_url():

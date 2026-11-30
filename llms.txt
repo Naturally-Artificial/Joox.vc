@@ -1,0 +1,27 @@
+# Joox VC
+
+> Joox VC (joox.vc) is an investment company led by Sergey Osipov. It has been investing since 2014, mostly at the later stage, in AI automation, AI roll-ups, MarTech, PropTech and AutoTech. Founders can send a pitch through the form on the home page.
+
+## Facts
+
+- Name: Joox VC, also written Joox.vc. Legal entity: Joox LTD, registered in the British Virgin Islands
+- What it is: an investment company
+- Investing since: 2014
+- Stage: mostly later stage
+- Sectors: AI automation, AI roll-ups, MarTech, PropTech, AutoTech
+- Led by: Sergey Osipov, its founder — a founder turned investor with 30 years in his own startups
+- Joox VC is a limited partner in Zubr Capital
+
+## For founders
+
+- [Pitch your startup](https://joox.vc/#pitch): the form on the home page is the way to reach Joox VC. It takes a short description, a link to a deck or site and, optionally, a PDF of up to 7 MB. No email address is published
+
+## People
+
+- [Sergey Osipov](https://naturallyartificial.com/about): founder of Joox VC and host of Naturally Artificial
+- [Naturally Artificial](https://naturallyartificial.com): his show, founder-to-founder talk in the AI era
+
+## Pages
+
+- [Home](https://joox.vc/): what Joox VC is, who leads it and the pitch form
+- [Privacy Policy](https://joox.vc/privacy): what the pitch form collects, where it is kept and how to have it removed
