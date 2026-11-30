@@ -63,6 +63,11 @@ and `sitemap.xml` to match.
 - The hero is the small logo top-left and the company paragraph in the
   right-hand column, starting one line below the logo; there is no "by Sergey
   Osipov" line under the logo.
+- Under the logo the five sectors stand as a loose stack of blue and white
+  slabs (`.hero__tags`). They are a picture, not controls: the person asked
+  that they must not look like clickable buttons, so they are square-cornered,
+  tilted and overlapping — never level pills. They are `aria-hidden`; the
+  paragraph carries the same words.
 - In "Meet Sergey Osipov" the text is on the left and the photograph on the
   right, against the page edge. On phones the photograph comes first.
 - Block order: hero · Meet Sergey Osipov · Zubr Capital band · pitch form ·
