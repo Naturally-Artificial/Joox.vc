@@ -72,6 +72,14 @@ and `sitemap.xml` to match.
   window 1200x630, `--allow-file-access-from-files`). When the picture
   changes, raise `?v=` on `og:image` / `twitter:image` in both pages —
   messengers remember a preview by the picture's address.
+- The favicon is the "Aloe Pixelata" shape from the Naturally Artificial brand
+  guide — a circle with a pixel staircase for an edge — in the brand blue,
+  alone on a transparent ground (on the site's black for the iOS icon). The
+  person pointed at this exact element on 2026-11-30 after rejecting letter
+  marks ("j", "oo", "jx"); it is the one borrowed shape on the site. The files
+  are written by `../joox-vc-screenshots/favicon-source.py <dir>`, which
+  rounds every step to a whole pixel at each size. When they change, raise
+  `?v=` on the icon links in all three pages.
 - Type: **Boldonse** for the wordmark and titles, **Inter** for reading, both
   self-hosted in `assets/fonts/`. The logo is the word **`joox.vc`, all
   lowercase**, set in Boldonse — there is no logo image. In running text the
