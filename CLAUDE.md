@@ -1,0 +1,92 @@
+# Joox.vc — the site
+
+One-page landing for the investment company Joox.vc (founder: Sergey Osipov),
+plus a privacy page and a 404. Plain HTML, CSS and JS — no framework, no npm,
+no generator. Every page is hand-written. It is a sibling of the Naturally
+Artificial site (`../sergey-osipov-site/`, https://naturallyartificial.com) and
+borrows its type, colours, buttons and form — but it is a separate project
+with its own repository. Never edit or push anything in `sergey-osipov-site/`
+from here.
+
+## Publishing
+
+Planned the same way as Naturally Artificial: a GitHub repository, published
+by Netlify exactly as committed (no build step; `netlify.toml` is ready).
+**Do not create the repository, push or deploy without the person's direct
+say-so**, and do not sign in to their accounts — they do that themselves.
+
+Before touching DNS for joox.vc, ask whether the domain already carries mail
+or an old site. Never change MX records.
+
+## Previewing
+
+    python3 dev.py serve
+
+then open http://localhost:8126. It answers clean URLs (`/privacy` serves
+`privacy.html`) the way Netlify does. The pitch form only sends on the
+deployed site; locally it validates and shows its success state.
+
+## The site's address
+
+`SITE_URL` at the top of `dev.py` is the one place the address lives. To move
+the site, change it there and run
+
+    python3 dev.py url
+
+which rewrites the canonical links, Open Graph tags, JSON-LD, `robots.txt`
+and `sitemap.xml` to match.
+
+## Design rules
+
+- Colours: black `#101010`, blue `#4BBAFF`, white, grey `#7B7A7D`. The page is
+  black with light text, the same as Naturally Artificial. (It was first
+  built on white; the person rejected that on 2026-11-30 — do not go back.)
+- The decoration is the blue slab with black type on it (`.chip`,
+  `.btn--primary`, the slab behind the portrait). Black on the blue is 8.8:1.
+  No floral shapes, no illustrations, no icons.
+- The Zubr Capital block (`.band`) is the one **white** slab: the person asked
+  for the whole block to be white (2026-11-30), so the logo sits on it
+  directly.
+- Two images only, both asked for by the person: Sergey's cut-out portrait in
+  "Meet Sergey Osipov" (`assets/img/sergey.jpg` + `sergey-mask.png`, copied
+  from the Naturally Artificial home page — a JPEG plus a PNG alpha mask
+  applied with CSS `mask`) and Zubr Capital's logo
+  (`assets/img/zubr-capital.svg`, from zubrcapital.com/images/logo.svg). The
+  Zubr logo is drawn for a white ground — never put it straight on blue or
+  black, where its grey lettering disappears.
+- Type: **Boldonse** for the wordmark and titles, **Inter** for reading, both
+  self-hosted in `assets/fonts/`. The logo is the word **`joox.vc`, all
+  lowercase**, set in Boldonse — there is no logo image. In running text the
+  company is still written "Joox.vc" / "Joox VC".
+- Boldonse is tall (capitals 1.2em, descenders 0.3em): multi-line titles need
+  `line-height` of at least 1.5, or the "p" of one line lands on the next.
+- The hero is the small logo top-left and the company paragraph in the
+  right-hand column, starting one line below the logo; there is no "by Sergey
+  Osipov" line under the logo.
+- In "Meet Sergey Osipov" the text is on the left and the photograph on the
+  right, against the page edge. On phones the photograph comes first.
+- Block order: hero · Meet Sergey Osipov · Zubr Capital band · pitch form ·
+  footer. All of them sit on the one two-column grid, `.split`.
+- The copy is in English, and paragraphs end without a full stop.
+- No third-party fonts, trackers, analytics or cookies — so there is no cookie
+  banner, and the privacy page says so. Adding any of them means rewriting
+  that page.
+- Bump `?v=` on `css/site.css` and `js/main.js` in the pages when either file
+  changes.
+
+## The pitch form
+
+A Netlify form named `pitch` (`data-netlify`, hidden `form-name`, honeypot
+`bot-field`), sent as multipart by `js/main.js`. The PDF is capped at 7 MB
+because Netlify caps the whole request at 8. Who receives the submissions is
+a Netlify dashboard setting (Forms → notifications), not code. No email
+address is published anywhere on the site; contact is through the form only.
+
+## Facts
+
+Only these are known about the company; do not add numbers, fund sizes or
+portfolio names: an investment company, working since 2014; Sergey Osipov is
+Founder & CEO, a founder turned investor with 30 years in his own startups;
+mostly later-stage; AI automation, AI roll-ups, MarTech, PropTech, AutoTech;
+a limited partner in Zubr Capital; legal entity Joox LTD (British Virgin
+Islands).

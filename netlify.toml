@@ -1,0 +1,66 @@
+# The site is published exactly as committed: there is nothing to build.
+[build]
+  command = ""
+  publish = "."
+
+# One address per page: the clean one. Netlify answers /privacy from
+# privacy.html on its own; these send the .html spellings there.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+# Publishing the repo root means the helper script and the maintainer's notes
+# are served alongside the pages. They hold no secrets, but they are not part
+# of the site. force is required: without it a rule that collides with a real
+# published file is ignored.
+[[redirects]]
+  from = "/dev.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Once the Netlify site exists, point its own address at the domain so search
+# engines see one copy of every page (replace SITE-NAME):
+#
+# [[redirects]]
+#   from = "https://SITE-NAME.netlify.app/*"
+#   to = "https://joox.vc/:splat"
+#   status = 301
+#   force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# fonts never change under the same name
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
