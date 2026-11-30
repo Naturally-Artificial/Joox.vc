@@ -64,6 +64,14 @@ and `sitemap.xml` to match.
   (`assets/img/sergey.jpg` + `sergey-mask.png`, copied from the Naturally
   Artificial home page — a JPEG plus a PNG alpha mask applied with CSS
   `mask`).
+- The snippet picture (`assets/og-image.png`, 1200x630) is the first screen as
+  a card, chosen by the person on 2026-11-30: black, the logo, "Founder turned
+  investor" in three lines, "Investment company led by Sergey Osipov", and the
+  same cut-out of Sergey straight on the black, no blue slab. It is a
+  screenshot of `../joox-vc-screenshots/og-image-source.html` (headless Chrome,
+  window 1200x630, `--allow-file-access-from-files`). When the picture
+  changes, raise `?v=` on `og:image` / `twitter:image` in both pages —
+  messengers remember a preview by the picture's address.
 - Type: **Boldonse** for the wordmark and titles, **Inter** for reading, both
   self-hosted in `assets/fonts/`. The logo is the word **`joox.vc`, all
   lowercase**, set in Boldonse — there is no logo image. In running text the
